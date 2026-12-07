@@ -28,10 +28,10 @@ const PROJECT_TYPE_OPTIONS = [
 ];
 
 const BUDGET_OPTIONS = [
-  'Basic (₹4,500 – ₹7,000 / $55 – $85)',
-  'Medium (₹7,000 – ₹16,000 / $85 – $190)',
-  'Full-Stack (₹16,000 – ₹30,000 / $190 – $360)',
-  'Enterprise / Custom (₹30,000+ / $360+)',
+  'Basic (₹2,500 – ₹4,500 / $30 – $55)',
+  'Medium (₹4,500 – ₹9,000 / $55 – $110)',
+  'Full-Stack (₹9,000 – ₹16,000 / $110 – $190)',
+  'Custom Scope (₹16,000+ / $190+)',
   'To Be Discussed',
 ];
 

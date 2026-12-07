@@ -14,7 +14,7 @@ const projectSchema = new mongoose.Schema({
   id: { type: String, required: true },
   title: { type: String, required: true },
   subtitle: { type: String, default: '' },
-  category: { type: String, enum: ['mern', 'website', 'games'], default: 'website' },
+  category: { type: String, default: 'website' },
   categoryLabel: { type: String, default: 'Web App' },
   featured: { type: Boolean, default: false },
   imageUrl: { type: String, default: '' },
@@ -50,7 +50,16 @@ const portfolioConfigSchema = new mongoose.Schema(
     },
     documents: [documentSchema],
     projects: [projectSchema],
+    projectCategories: { type: Array, default: [] },
     education: [educationSchema],
+    pricing: {
+      usdRate: { type: Number, default: 84 },
+      packages: { type: Array, default: [] },
+      projectTypes: { type: Array, default: [] },
+      pageScales: { type: Array, default: [] },
+      modules: { type: Array, default: [] },
+      timelines: { type: Array, default: [] },
+    },
   },
   { timestamps: true }
 );

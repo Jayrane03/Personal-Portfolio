@@ -9,15 +9,8 @@ import {
   IconX,
 } from '../components/Icons';
 
-const FILTERS = [
-  { id: 'all', label: 'All Work' },
-  { id: 'mern', label: 'MERN Stack' },
-  { id: 'website', label: 'Websites & Apps' },
-  { id: 'games', label: 'Interactive Games' },
-];
-
 export default function ProjectsSection({ highlightedProjectIds = [] }) {
-  const { projects } = usePortfolioData();
+  const { projects, projectCategories } = usePortfolioData();
   const [activeFilter, setActiveFilter] = useState('all');
   const [deviceMode, setDeviceMode] = useState('desktop');
   const [selectedProject, setSelectedProject] = useState(null);
@@ -79,7 +72,7 @@ export default function ProjectsSection({ highlightedProjectIds = [] }) {
 
         {/* Category Filter Tabs */}
         <div className="project-filters" role="tablist" aria-label="Filter projects by category">
-          {FILTERS.map((f) => (
+          {projectCategories.map((f) => (
             <button
               key={f.id}
               type="button"
@@ -120,16 +113,25 @@ export default function ProjectsSection({ highlightedProjectIds = [] }) {
                       </span>
                     </div>
                     <div className="mockup-viewport">
-                      <img
-                        src={project.image1200}
-                        srcSet={`${project.image640} 640w, ${project.image1200} 1200w`}
-                        sizes="(max-width: 768px) 92vw, 560px"
-                        width={project.width}
-                        height={project.height}
-                        alt={`${project.title} — ${project.subtitle}`}
-                        loading="lazy"
-                        decoding="async"
-                      />
+                      {project.image1200 ? (
+                        <img
+                          src={project.image1200}
+                          srcSet={
+                            project.image640 && project.image640 !== project.image1200
+                              ? `${project.image640} 640w, ${project.image1200} 1200w`
+                              : undefined
+                          }
+                          sizes="(max-width: 768px) 92vw, 560px"
+                          width={project.width || 1200}
+                          height={project.height || 640}
+                          alt={`${project.title} — ${project.subtitle}`}
+                          decoding="async"
+                        />
+                      ) : (
+                        <div className="mockup-placeholder">
+                          <span>{project.title}</span>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>

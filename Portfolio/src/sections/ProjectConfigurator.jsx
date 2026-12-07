@@ -1,32 +1,32 @@
 import { useMemo, useState, useEffect } from 'react';
-import {
-  PAGE_SCALES,
-  PERSONAL_INFO,
-  PROJECT_MODULES,
-  PROJECT_TYPES,
-  SERVICE_PACKAGES,
-  TIMELINES,
-} from '../data/portfolioData';
+import { PERSONAL_INFO } from '../data/portfolioData';
+import { usePortfolioData } from '../context/usePortfolioData';
 import KineticText from '../components/KineticText';
 import { IconArrowRight, IconCheck, IconMail, IconMessageCircle } from '../components/Icons';
 
-const USD_RATE = 84;
-
-function formatCurrency(inrAmount, currency) {
+function formatCurrency(inrAmount, currency, usdRate) {
   if (currency === 'USD') {
-    const usd = Math.max(25, Math.round((inrAmount / USD_RATE) / 5) * 5);
+    const usd = Math.max(15, Math.round((inrAmount / (usdRate || 84)) / 5) * 5);
     return `$${usd.toLocaleString('en-US')}`;
   }
   return `₹${inrAmount.toLocaleString('en-IN')}`;
 }
 
 export default function ProjectConfigurator({ preselectedTypeId, onSendToContact }) {
-  const [projectType, setProjectType] = useState('business');
-  const [pageScale, setPageScale] = useState('medium');
-  const [selectedModules, setSelectedModules] = useState(['database', 'api']);
+  const { pricing } = usePortfolioData();
+  const SERVICE_PACKAGES = pricing.packages;
+  const PROJECT_TYPES = pricing.projectTypes;
+  const PAGE_SCALES = pricing.pageScales;
+  const PROJECT_MODULES = pricing.modules;
+  const TIMELINES = pricing.timelines;
+  const usdRate = pricing.usdRate || 84;
+
+  const [projectType, setProjectType] = useState('landing');
+  const [pageScale, setPageScale] = useState('small');
+  const [selectedModules, setSelectedModules] = useState(['api']);
   const [timeline, setTimeline] = useState('standard');
   const [currency, setCurrency] = useState('INR');
-  const [activePackageId, setActivePackageId] = useState('medium-growth');
+  const [activePackageId, setActivePackageId] = useState('basic-starter');
 
   useEffect(() => {
     if (preselectedTypeId) {
@@ -60,8 +60,8 @@ export default function ProjectConfigurator({ preselectedTypeId, onSendToContact
     }, 0);
 
     const subtotal = (typeObj.baseInr + scaleObj.addInr + modulesCost) * timeObj.multiplier;
-    const lowInr = Math.round((subtotal * 0.9) / 500) * 500;
-    const highInr = Math.round((subtotal * 1.18) / 500) * 500;
+    const lowInr = Math.round((subtotal * 0.9) / 250) * 250;
+    const highInr = Math.round((subtotal * 1.18) / 250) * 250;
 
     return {
       typeLabel: typeObj.label,
@@ -69,12 +69,12 @@ export default function ProjectConfigurator({ preselectedTypeId, onSendToContact
       timelineLabel: timeObj.label,
       lowInr,
       highInr,
-      rangeDisplay: `${formatCurrency(lowInr, currency)} – ${formatCurrency(highInr, currency)}`,
+      rangeDisplay: `${formatCurrency(lowInr, currency, usdRate)} – ${formatCurrency(highInr, currency, usdRate)}`,
       moduleLabels: selectedModules
         .map((id) => PROJECT_MODULES.find((m) => m.id === id)?.label)
         .filter(Boolean),
     };
-  }, [projectType, pageScale, selectedModules, timeline, currency]);
+  }, [projectType, pageScale, selectedModules, timeline, currency, PROJECT_TYPES, PAGE_SCALES, TIMELINES, PROJECT_MODULES, usdRate]);
 
   const buildBriefText = () => {
     const caps = estimate.moduleLabels.length ? estimate.moduleLabels.join(', ') : 'Core Website Only';

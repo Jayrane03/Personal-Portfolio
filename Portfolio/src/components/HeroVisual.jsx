@@ -8,6 +8,7 @@ function ArchitecturalRobotSvgFallback() {
   return (
     <svg
       viewBox="0 0 420 420"
+      
       className="hero-svg-schematic"
       role="img"
       aria-label="Watermark-free interactive 3D engineering robot schematic"

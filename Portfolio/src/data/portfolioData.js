@@ -475,16 +475,16 @@ export const CERTIFICATIONS = [
   },
 ];
 
-/* Configurable Pricing Rules for "Build Your Project" Estimator — Basic & Medium Friendly */
+/* Configurable Pricing Rules for "Build Your Project" Estimator — Affordable Solo Freelancer Rates */
 export const SERVICE_PACKAGES = [
   {
     id: 'basic-starter',
     tier: 'Basic Package',
     title: 'Starter Website / Landing Page',
-    priceInr: '₹4,500 – ₹6,500',
-    priceUsd: '$55 – $80',
-    delivery: '5–7 Days',
-    summary: 'Ideal for freelancers, local businesses, and personal brands launching fast online.',
+    priceInr: '₹2,500 – ₹4,000',
+    priceUsd: '$30 – $50',
+    delivery: '4–6 Days',
+    summary: 'Ideal for individuals, local shops, and startups launching an affordable online presence.',
     features: [
       '1–3 responsive pages (Mobile + Desktop)',
       'WhatsApp & contact form lead capture',
@@ -501,10 +501,10 @@ export const SERVICE_PACKAGES = [
     id: 'medium-growth',
     tier: 'Medium Package (Popular)',
     title: 'Business Website / Storefront',
-    priceInr: '₹10,000 – ₹15,500',
-    priceUsd: '$120 – $185',
-    delivery: '10–18 Days',
-    summary: 'Built for growing companies needing multi-page presence, database records, or basic admin.',
+    priceInr: '₹5,500 – ₹8,500',
+    priceUsd: '$65 – $100',
+    delivery: '7–14 Days',
+    summary: 'Built for growing businesses needing multi-page presence, database records, or basic admin.',
     features: [
       '4–7 custom pages or dynamic menu/catalog',
       'Database + inquiry / order management',
@@ -521,10 +521,10 @@ export const SERVICE_PACKAGES = [
     id: 'pro-fullstack',
     tier: 'Custom Full-Stack',
     title: 'MERN App / Admin & CRM',
-    priceInr: '₹18,500 – ₹26,000',
-    priceUsd: '$220 – $310',
-    delivery: '3–4 Weeks',
-    summary: 'Complete web software with user login, role-based access, dashboards, and MongoDB API.',
+    priceInr: '₹10,000 – ₹15,000',
+    priceUsd: '$120 – $180',
+    delivery: '2–3 Weeks',
+    summary: 'Complete web application with user login, role-based access, dashboards, and MongoDB API.',
     features: [
       'React frontend + Node/Express + MongoDB',
       'User authentication & admin portal',
@@ -540,32 +540,32 @@ export const SERVICE_PACKAGES = [
 ];
 
 export const PROJECT_TYPES = [
-  { id: 'landing', label: 'Basic Landing Page', baseInr: 4500, desc: 'Single-goal conversion page' },
-  { id: 'business', label: 'Medium Business Site', baseInr: 8500, desc: 'Multi-page brand presence' },
-  { id: 'ecommerce', label: 'E-Commerce Store', baseInr: 14000, desc: 'Catalog, cart & checkout' },
-  { id: 'webapp', label: 'Full-Stack Web App', baseInr: 18000, desc: 'Custom MERN application' },
-  { id: 'crm', label: 'Admin Panel / CRM', baseInr: 19500, desc: 'Internal business portal' },
+  { id: 'landing', label: 'Basic Landing Page', baseInr: 2000, desc: 'Single-goal conversion page' },
+  { id: 'business', label: 'Medium Business Site', baseInr: 4500, desc: 'Multi-page brand presence' },
+  { id: 'ecommerce', label: 'E-Commerce Store', baseInr: 7500, desc: 'Catalog, cart & checkout' },
+  { id: 'webapp', label: 'Full-Stack Web App', baseInr: 9500, desc: 'Custom MERN application' },
+  { id: 'crm', label: 'Admin Panel / CRM', baseInr: 10500, desc: 'Internal business portal' },
 ];
 
 export const PAGE_SCALES = [
   { id: 'small', label: '1–3 Pages (Basic)', addInr: 0 },
-  { id: 'medium', label: '4–7 Pages (Medium)', addInr: 3000 },
-  { id: 'large', label: '8+ Pages / Multi-Module', addInr: 6500 },
+  { id: 'medium', label: '4–7 Pages (Medium)', addInr: 1500 },
+  { id: 'large', label: '8+ Pages / Multi-Module', addInr: 3500 },
 ];
 
 export const PROJECT_MODULES = [
-  { id: 'admin', label: 'Basic Admin Panel', addInr: 4500, layer: 'Dashboard UI' },
-  { id: 'database', label: 'Database & REST API', addInr: 4000, layer: 'MongoDB + Express' },
-  { id: 'auth', label: 'User Auth & Roles', addInr: 2500, layer: 'JWT / RBAC' },
-  { id: 'ecommerce', label: 'Cart & Payment Flow', addInr: 4500, layer: 'Checkout Flow' },
-  { id: 'api', label: 'WhatsApp / 3rd-Party API', addInr: 2000, layer: 'External Hooks' },
-  { id: 'ai', label: 'Analytics / Charts', addInr: 3500, layer: 'Insights Engine' },
+  { id: 'admin', label: 'Basic Admin Panel', addInr: 2500, layer: 'Dashboard UI' },
+  { id: 'database', label: 'Database & REST API', addInr: 2000, layer: 'MongoDB + Express' },
+  { id: 'auth', label: 'User Auth & Roles', addInr: 1500, layer: 'JWT / RBAC' },
+  { id: 'ecommerce', label: 'Cart & Payment Flow', addInr: 2500, layer: 'Checkout Flow' },
+  { id: 'api', label: 'WhatsApp / 3rd-Party API', addInr: 800, layer: 'External Hooks' },
+  { id: 'ai', label: 'Analytics / Charts', addInr: 1800, layer: 'Insights Engine' },
 ];
 
 export const TIMELINES = [
-  { id: 'flexible', label: 'Flexible (3–4 Weeks)', multiplier: 1.0 },
-  { id: 'standard', label: 'Standard (10–14 Days)', multiplier: 1.08 },
-  { id: 'express', label: 'Priority Express (5–7 Days)', multiplier: 1.2 },
+  { id: 'flexible', label: 'Flexible (2–3 Weeks)', multiplier: 1.0 },
+  { id: 'standard', label: 'Standard (7–12 Days)', multiplier: 1.05 },
+  { id: 'express', label: 'Priority Express (3–5 Days)', multiplier: 1.15 },
 ];
 
 export const DEFAULT_DOCUMENTS = [

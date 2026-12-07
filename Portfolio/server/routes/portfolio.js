@@ -23,12 +23,14 @@ router.get('/', async (_req, res) => {
 
 router.put('/sync', requireAdminAuth, async (req, res) => {
   try {
-    const { themeSettings, documents, projects, education } = req.body || {};
+    const { themeSettings, documents, projects, projectCategories, education, pricing } = req.body || {};
     const config = await getPrimaryConfig();
     if (themeSettings) config.themeSettings = themeSettings;
     if (Array.isArray(documents)) config.documents = documents;
     if (Array.isArray(projects)) config.projects = projects;
+    if (Array.isArray(projectCategories)) config.projectCategories = projectCategories;
     if (Array.isArray(education)) config.education = education;
+    if (pricing && typeof pricing === 'object') config.pricing = pricing;
     await config.save();
     return res.json(config);
   } catch (err) {
