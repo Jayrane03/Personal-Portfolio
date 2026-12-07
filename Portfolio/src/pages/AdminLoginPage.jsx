@@ -28,9 +28,10 @@ export default function AdminLoginPage({ onNavigate }) {
     } catch (err) {
       const msg = err?.message || 'Unable to authenticate.';
       if (msg.toLowerCase().includes('fetch')) {
-        setError(
-          `Cannot reach MongoDB API server at ${apiBase}. Start your backend server (cd server && npm install && npm start) with MongoDB running.`
-        );
+        const hint = import.meta.env.DEV
+          ? 'Start your local backend server (cd server && npm install && npm start) with MongoDB running.'
+          : 'The Render backend may be waking up from sleep (wait ~30s and retry) or CORS / Render URL needs checking.';
+        setError(`Cannot reach MongoDB API server at ${apiBase}. ${hint}`);
       } else {
         setError(msg);
       }
