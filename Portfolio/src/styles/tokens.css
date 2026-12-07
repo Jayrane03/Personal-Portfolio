@@ -1,0 +1,106 @@
+/* ==========================================================================
+   DESIGN TOKENS — Architectural Studio & Blueprint System
+   Individually crafted Dark (Obsidian Blueprint) & Light (Studio Daylight)
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid Type Scale */
+  --text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+  --text-sm: clamp(0.875rem, 0.84rem + 0.18vw, 0.9375rem);
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --text-lg: clamp(1.125rem, 1.06rem + 0.35vw, 1.25rem);
+  --text-xl: clamp(1.35rem, 1.2rem + 0.7vw, 1.65rem);
+  --text-2xl: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+  --text-3xl: clamp(2.15rem, 1.65rem + 2.4vw, 3.4rem);
+  --text-hero: clamp(2.4rem, 1.7rem + 3.8vw, 4.75rem);
+
+  /* Layout & Spacing */
+  --container-max: 1320px;
+  --container-wide: 1480px;
+  --nav-height: 72px;
+  --section-pad-y: clamp(4.5rem, 7vw, 7.5rem);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --theme-transition: background-color 0.28s ease, color 0.22s ease, border-color 0.28s ease;
+}
+
+/* DARK THEME — Obsidian Blueprint */
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-primary: #0b0e14;
+  --bg-secondary: #111620;
+  --bg-elevated: #161d29;
+  --bg-glass: rgba(11, 14, 20, 0.82);
+  --bg-code: #080b10;
+  --surface-hover: #1d2636;
+
+  --text-primary: #f3efe7;
+  --text-secondary: #b6bfcc;
+  --text-muted: #848e9f;
+
+  --accent-primary: #ff6b4a;
+  --accent-primary-hover: #ff8266;
+  --accent-primary-ink: #0b0e14;
+  --accent-primary-soft: rgba(255, 107, 74, 0.13);
+
+  --accent-secondary: #38bdf8;
+  --accent-secondary-soft: rgba(56, 189, 248, 0.12);
+
+  --accent-tertiary: #2dd4bf;
+  --accent-tertiary-soft: rgba(45, 212, 191, 0.12);
+
+  --border-subtle: rgba(243, 239, 231, 0.09);
+  --border-strong: rgba(243, 239, 231, 0.2);
+  --grid-line: rgba(243, 239, 231, 0.036);
+  --grid-cross: rgba(56, 189, 248, 0.22);
+
+  --shadow-card: 0 24px 48px -22px rgba(0, 0, 0, 0.72);
+  --shadow-elevated: 0 32px 72px -24px rgba(0, 0, 0, 0.85);
+  --shadow-accent: 0 12px 32px -10px rgba(255, 107, 74, 0.35);
+}
+
+/* LIGHT THEME — Studio Daylight / Drafting Paper */
+html[data-theme='light'] {
+  color-scheme: light;
+  --bg-primary: #f6f4ef;
+  --bg-secondary: #ece8df;
+  --bg-elevated: #ffffff;
+  --bg-glass: rgba(246, 244, 239, 0.88);
+  --bg-code: #141b24;
+  --surface-hover: #e5dfd3;
+
+  --text-primary: #101820;
+  --text-secondary: #3b4554;
+  --text-muted: #5a6575;
+
+  --accent-primary: #c83e1d;
+  --accent-primary-hover: #ad3315;
+  --accent-primary-ink: #ffffff;
+  --accent-primary-soft: rgba(200, 62, 29, 0.1);
+
+  --accent-secondary: #1d4ed8;
+  --accent-secondary-soft: rgba(29, 78, 216, 0.09);
+
+  --accent-tertiary: #0f766e;
+  --accent-tertiary-soft: rgba(15, 118, 110, 0.1);
+
+  --border-subtle: rgba(16, 24, 32, 0.1);
+  --border-strong: rgba(16, 24, 32, 0.22);
+  --grid-line: rgba(16, 24, 32, 0.048);
+  --grid-cross: rgba(29, 78, 216, 0.24);
+
+  --shadow-card: 0 18px 40px -20px rgba(16, 24, 32, 0.14);
+  --shadow-elevated: 0 28px 60px -22px rgba(16, 24, 32, 0.2);
+  --shadow-accent: 0 12px 28px -10px rgba(200, 62, 29, 0.28);
+}

@@ -1,22 +1,120 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" id="icon_head" href="./src/assets/Images/icon.jpg" type="image/x-icon/">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css" />
-    <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css"/> -->
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>Jay Rane - Developer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jay Rane — Full-Stack Developer &amp; Freelance Web Architect | Mumbai</title>
+    <meta
+      name="description"
+      content="Jay Rane is a freelance website developer and full-stack MERN developer in Mumbai, building high-performance commercial websites, custom React web apps, admin panels, and e-commerce systems."
+    />
+    <meta
+      name="keywords"
+      content="Jay Rane, Freelance website developer in Mumbai, React developer, Full-stack developer, MERN stack developer, Business website development, Custom web applications"
+    />
+    <meta name="author" content="Jay Rane" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://developwithme.netlify.app/" />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon-192.png" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://developwithme.netlify.app/" />
+    <meta property="og:title" content="Jay Rane — Full-Stack Developer &amp; Freelance Web Architect" />
+    <meta
+      property="og:description"
+      content="I turn ideas into digital reality. Custom commercial websites, MERN stack applications, dashboards, and interactive digital products built in Mumbai."
+    />
+    <meta property="og:image" content="https://developwithme.netlify.app/og-preview.png" />
+    <meta property="og:site_name" content="Jay Rane Portfolio" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Jay Rane — Full-Stack Developer &amp; Freelance Web Architect" />
+    <meta
+      name="twitter:description"
+      content="High-performance commercial websites, MERN stack applications, and custom digital systems by Jay Rane."
+    />
+    <meta name="twitter:image" content="https://developwithme.netlify.app/og-preview.png" />
+
+    <meta name="theme-color" content="#0B0E14" id="theme-color-meta" />
+
+    <!-- Anti-FOUC Theme Detection -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('jr-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = saved === 'light' || saved === 'dark' ? saved : (prefersDark ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.getElementById('theme-color-meta');
+          if (meta) {
+            meta.setAttribute('content', theme === 'dark' ? '#0B0E14' : '#F6F4EF');
+          }
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+
+    <!-- Non-blocking Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+      />
+    </noscript>
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Jay Rane",
+        "url": "https://developwithme.netlify.app/",
+        "email": "mailto:jayrane53@gmail.com",
+        "telephone": "+919137532658",
+        "jobTitle": "Full-Stack Developer & Freelance Web Developer",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Mumbai",
+          "addressRegion": "Maharashtra",
+          "addressCountry": "IN"
+        },
+        "sameAs": [
+          "https://github.com/Jayrane03",
+          "https://www.linkedin.com/in/jayrane03",
+          "https://www.instagram.com/__jay__3__5/",
+          "https://twitter.com/JayRane51855268"
+        ],
+        "knowsAbout": [
+          "React.js",
+          "Node.js",
+          "Express.js",
+          "MongoDB",
+          "MERN Stack",
+          "JavaScript",
+          "Java",
+          "Business Website Development",
+          "E-Commerce Development",
+          "Custom Admin Panels"
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="./src/main.jsx"></script>
-    <script src="https://smtpjs.com/v3/smtp.js"></script>
-    <script src="https://unpkg.com/boxicons@2.1.4/dist/boxicons.js"></script>
-    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
-    <!-- <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12" ></script> -->
-    <script src="https://unpkg.com/scrollreveal"></script>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-element-bundle.min.js"></script>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

@@ -10,15 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "gsap": "^3.12.5",
-    "ogl": "^1.0.11",
     "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-icons": "^5.0.1",
-    "scroll-js": "^3.5.2",
-    "typed.js": "^2.1.0",
-    "typedjs": "^0.2.2",
-    "typejs": "^0.1.0"
+    "react-dom": "^18.2.0"
   },
   "devDependencies": {
     "@types/react": "^18.2.43",

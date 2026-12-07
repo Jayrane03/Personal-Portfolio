@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://developwithme.netlify.app/sitemap.xml
