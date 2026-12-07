@@ -8,12 +8,18 @@ html[data-theme='dark'][data-accent='cobalt'] {
   --accent-primary-hover: #93c5fd;
   --accent-primary-ink: #0b0e14;
   --accent-primary-soft: rgba(96, 165, 250, 0.14);
+  --glow-a: rgba(96, 165, 250, 0.28);
+  --glow-b: rgba(99, 102, 241, 0.24);
+  --glow-c: rgba(45, 212, 191, 0.18);
 }
 html[data-theme='light'][data-accent='cobalt'] {
   --accent-primary: #1d4ed8;
   --accent-primary-hover: #1e40af;
   --accent-primary-ink: #ffffff;
   --accent-primary-soft: rgba(29, 78, 216, 0.1);
+  --glow-a: rgba(29, 78, 216, 0.16);
+  --glow-b: rgba(56, 189, 248, 0.14);
+  --glow-c: rgba(99, 102, 241, 0.11);
 }
 
 html[data-theme='dark'][data-accent='emerald'] {
@@ -21,12 +27,18 @@ html[data-theme='dark'][data-accent='emerald'] {
   --accent-primary-hover: #5eead4;
   --accent-primary-ink: #0b0e14;
   --accent-primary-soft: rgba(45, 212, 191, 0.14);
+  --glow-a: rgba(45, 212, 191, 0.26);
+  --glow-b: rgba(16, 185, 129, 0.22);
+  --glow-c: rgba(56, 189, 248, 0.17);
 }
 html[data-theme='light'][data-accent='emerald'] {
   --accent-primary: #0f766e;
   --accent-primary-hover: #115e59;
   --accent-primary-ink: #ffffff;
   --accent-primary-soft: rgba(15, 118, 110, 0.1);
+  --glow-a: rgba(15, 118, 110, 0.15);
+  --glow-b: rgba(16, 185, 129, 0.13);
+  --glow-c: rgba(29, 78, 216, 0.1);
 }
 
 html[data-theme='dark'][data-accent='amber'] {
@@ -34,12 +46,18 @@ html[data-theme='dark'][data-accent='amber'] {
   --accent-primary-hover: #fcd34d;
   --accent-primary-ink: #0b0e14;
   --accent-primary-soft: rgba(251, 191, 36, 0.14);
+  --glow-a: rgba(251, 191, 36, 0.24);
+  --glow-b: rgba(255, 107, 74, 0.2);
+  --glow-c: rgba(56, 189, 248, 0.14);
 }
 html[data-theme='light'][data-accent='amber'] {
   --accent-primary: #b45309;
   --accent-primary-hover: #92400e;
   --accent-primary-ink: #ffffff;
   --accent-primary-soft: rgba(180, 83, 9, 0.1);
+  --glow-a: rgba(180, 83, 9, 0.15);
+  --glow-b: rgba(217, 119, 6, 0.13);
+  --glow-c: rgba(29, 78, 216, 0.1);
 }
 
 /* ---- MODERN /adminLogin PAGE ---- */

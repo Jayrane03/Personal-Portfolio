@@ -4,10 +4,10 @@ import { useTheme } from '../context/useTheme';
 import { IconArrowRight, IconCheck, IconLayers, IconMoon, IconSun } from '../components/Icons';
 
 export default function AdminLoginPage({ onNavigate }) {
-  const { loginWithMongo, apiBase } = usePortfolioData();
+  const { loginWithMongo } = usePortfolioData();
   const { theme, toggleTheme } = useTheme();
 
-  const [email, setEmail] = useState('jayrane53@gmail.com');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -17,7 +17,7 @@ export default function AdminLoginPage({ onNavigate }) {
     e.preventDefault();
     setError('');
     if (!email.trim() || !password) {
-      setError('Please enter both your admin email and password.');
+      setError('Please enter both your email and password.');
       return;
     }
 
@@ -28,10 +28,7 @@ export default function AdminLoginPage({ onNavigate }) {
     } catch (err) {
       const msg = err?.message || 'Unable to authenticate.';
       if (msg.toLowerCase().includes('fetch')) {
-        const hint = import.meta.env.DEV
-          ? 'Start your local backend server (cd server && npm install && npm start) with MongoDB running.'
-          : 'The Render backend may be waking up from sleep (wait ~30s and retry) or CORS / Render URL needs checking.';
-        setError(`Cannot reach MongoDB API server at ${apiBase}. ${hint}`);
+        setError('Unable to reach the authentication server right now. Please try again shortly.');
       } else {
         setError(msg);
       }
@@ -66,61 +63,60 @@ export default function AdminLoginPage({ onNavigate }) {
       </div>
 
       <div className="admin-login-card-grid">
-        {/* Left Modern SaaS Showcase Panel */}
+        {/* Left Showcase Panel */}
         <aside className="admin-login-showcase">
           <div className="showcase-badge">
             <span className="pulse-indicator" aria-hidden="true" />
-            MONGODB ADMIN GATEWAY
+            ADMIN PORTAL
           </div>
           <h1 className="showcase-title">
             Portfolio Control Center
           </h1>
           <p className="showcase-copy">
-            Authenticate against MongoDB to manage your live developer portfolio—update themes,
-            publish resume PDFs &amp; documents, add or remove projects, and maintain your education
-            timeline.
+            Sign in to manage themes, publish resume documents, update portfolio projects, and
+            maintain your educational timeline.
           </p>
 
           <ul className="showcase-checklist">
             <li>
               <IconCheck size={16} className="check-accent" />
-              <span>MongoDB + Mongoose persisted collections</span>
+              <span>Theme &amp; Accent Customization</span>
             </li>
             <li>
               <IconCheck size={16} className="check-accent" />
-              <span>Bcrypt password verification &amp; JWT sessions</span>
+              <span>Resume &amp; Document Management</span>
             </li>
             <li>
               <IconCheck size={16} className="check-accent" />
-              <span>Live Theme, Resume, Projects &amp; Education CRUD</span>
+              <span>Projects &amp; Education Updates</span>
             </li>
           </ul>
 
           <div className="showcase-footer-meta">
             <IconLayers size={16} />
-            <span>API Endpoint: {apiBase}</span>
+            <span>Protected Admin Workspace</span>
           </div>
         </aside>
 
-        {/* Right Modern Login Form */}
+        {/* Right Login Form */}
         <div className="admin-login-form-pane">
           <div className="login-form-header">
             <span className="brand-monogram" aria-hidden="true">JR</span>
             <div>
               <h2>Admin Sign In</h2>
-              <p>Sign in with your MongoDB admin account</p>
+              <p>Enter your credentials to continue</p>
             </div>
           </div>
 
           <form onSubmit={handleSubmit} className="admin-auth-form" noValidate>
             <div className="form-field">
-              <label htmlFor="admin-email">Admin Email</label>
+              <label htmlFor="admin-email">Email Address</label>
               <input
                 id="admin-email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="jayrane53@gmail.com"
+                placeholder="Enter admin email"
                 autoComplete="username"
                 required
               />
@@ -134,7 +130,7 @@ export default function AdminLoginPage({ onNavigate }) {
                   type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter admin password"
+                  placeholder="Enter password"
                   autoComplete="current-password"
                   required
                 />
@@ -159,20 +155,10 @@ export default function AdminLoginPage({ onNavigate }) {
               className="btn-primary admin-submit-btn"
               disabled={submitting}
             >
-              {submitting ? 'Authenticating with MongoDB...' : 'Sign In to Admin Panel'}
+              {submitting ? 'Signing In...' : 'Sign In'}
               <IconArrowRight size={17} />
             </button>
           </form>
-
-          <div className="admin-setup-hint">
-            <strong>MongoDB Server Setup:</strong>
-            <code>cd server &amp;&amp; npm install &amp;&amp; npm start</code>
-            <span>
-              Default seeded admin uses <code>ADMIN_EMAIL</code> / <code>ADMIN_PASSWORD</code> from{' '}
-              <code>server/.env</code> (defaults: <code>jayrane53@gmail.com</code> /{' '}
-              <code>JayAdmin@2026</code>).
-            </span>
-          </div>
         </div>
       </div>
     </div>

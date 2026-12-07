@@ -68,6 +68,10 @@ html[data-theme='dark'] {
   --shadow-card: 0 24px 48px -22px rgba(0, 0, 0, 0.72);
   --shadow-elevated: 0 32px 72px -24px rgba(0, 0, 0, 0.85);
   --shadow-accent: 0 12px 32px -10px rgba(255, 107, 74, 0.35);
+
+  --glow-a: rgba(255, 107, 74, 0.24);
+  --glow-b: rgba(56, 189, 248, 0.22);
+  --glow-c: rgba(45, 212, 191, 0.16);
 }
 
 /* LIGHT THEME — Studio Daylight / Drafting Paper */
@@ -103,4 +107,8 @@ html[data-theme='light'] {
   --shadow-card: 0 18px 40px -20px rgba(16, 24, 32, 0.14);
   --shadow-elevated: 0 28px 60px -22px rgba(16, 24, 32, 0.2);
   --shadow-accent: 0 12px 28px -10px rgba(200, 62, 29, 0.28);
+
+  --glow-a: rgba(200, 62, 29, 0.14);
+  --glow-b: rgba(29, 78, 216, 0.13);
+  --glow-c: rgba(15, 118, 110, 0.11);
 }

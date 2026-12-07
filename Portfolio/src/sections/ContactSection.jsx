@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { usePortfolioData } from '../context/usePortfolioData';
 import KineticText from '../components/KineticText';
+import RobotAssistantCard from '../components/RobotAssistantCard';
 import {
   IconArrowRight,
   IconCheck,
@@ -231,6 +232,8 @@ export default function ContactSection({ prefillData }) {
                 <IconInstagram size={18} />
               </a>
             </div>
+
+            <RobotAssistantCard />
           </aside>
 
           {/* Right Conversion Form */}

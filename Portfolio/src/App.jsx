@@ -4,6 +4,7 @@ import { PortfolioDataProvider } from './context/PortfolioDataContext';
 import { usePortfolioData } from './context/usePortfolioData';
 import Navbar from './components/Navbar';
 import HeroSection from './sections/HeroSection';
+import InteractiveCursor from './components/InteractiveCursor';
 
 // Lazy-load non-critical below-the-fold sections and admin routes
 const ArchitectureSection = lazy(() => import('./sections/ArchitectureSection'));
@@ -15,6 +16,7 @@ const ContactSection = lazy(() => import('./sections/ContactSection'));
 const SiteFooter = lazy(() => import('./components/SiteFooter'));
 const AdminLoginPage = lazy(() => import('./pages/AdminLoginPage'));
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 const SERVICE_TO_BUILDER_TYPE = {
   'Business Website': 'business',
@@ -188,6 +190,14 @@ function PortfolioApp() {
     );
   }
 
+  if (route !== '/') {
+    return (
+      <Suspense fallback={<SectionFallback />}>
+        <NotFoundPage path={route} onNavigate={navigate} />
+      </Suspense>
+    );
+  }
+
   return (
     <>
       <a href="#main-content" className="skip-link">
@@ -245,6 +255,7 @@ export default function App() {
   return (
     <ThemeProvider>
       <PortfolioDataProvider>
+        <InteractiveCursor />
         <PortfolioApp />
       </PortfolioDataProvider>
     </ThemeProvider>

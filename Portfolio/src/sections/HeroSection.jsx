@@ -36,6 +36,13 @@ export default function HeroSection() {
 
   return (
     <section id="hero" className="hero-section blueprint-backdrop">
+      {/* Zero-blur GPU radial glow orbs behind content */}
+      <div className="hero-glow-layer" aria-hidden="true">
+        <span className="glow-blob glow-blob-a" />
+        <span className="glow-blob glow-blob-b" />
+        <span className="glow-blob glow-blob-c" />
+      </div>
+
       <div className="container-wide hero-grid">
         {/* Critical Text Content — Visible Immediately on Initial Paint */}
         <div className="hero-content">
