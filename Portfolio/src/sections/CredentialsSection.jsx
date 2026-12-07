@@ -5,6 +5,7 @@ import {
 } from '../data/portfolioData';
 import { usePortfolioData } from '../context/usePortfolioData';
 import KineticText from '../components/KineticText';
+import { DecryptedText, SpotlightCard } from '../components/ReactBitsMotion';
 import { IconArrowUpRight, IconAward } from '../components/Icons';
 
 export default function CredentialsSection({ onHighlightProjects }) {
@@ -28,7 +29,9 @@ export default function CredentialsSection({ onHighlightProjects }) {
   return (
     <section id="credentials" className="section-block credentials-section">
       <div className="container">
-        <span className="section-eyebrow">05 // Engineering Foundation</span>
+        <span className="section-eyebrow">
+          <DecryptedText text="05 // Engineering Foundation" />
+        </span>
         <KineticText as="h2" className="section-heading" text="Skills, Education & Certifications" />
         <p className="section-lead">
           Select any technology below to inspect how it connects to real shipped applications—no
@@ -117,7 +120,7 @@ export default function CredentialsSection({ onHighlightProjects }) {
             <h3 className="subsection-title">Verified Certifications</h3>
             <div className="certs-stack">
               {CERTIFICATIONS.map((cert, idx) => (
-                <article key={cert.title} data-pop="" style={{ '--pop-i': idx }} className="cert-item-card">
+                <SpotlightCard key={cert.title} data-pop="" style={{ '--pop-i': idx }} className="cert-item-card">
                   <div className="cert-item-head">
                     <div className="cert-badge-wrap">
                       <img
@@ -147,7 +150,7 @@ export default function CredentialsSection({ onHighlightProjects }) {
                     Verify Credential
                     <IconArrowUpRight size={15} />
                   </a>
-                </article>
+                </SpotlightCard>
               ))}
             </div>
           </div>

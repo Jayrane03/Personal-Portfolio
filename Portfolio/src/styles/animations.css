@@ -19,9 +19,11 @@
   display: inline-block;
   transform: translateY(108%);
   opacity: 0;
+  filter: blur(6px);
   transition:
     transform 0.72s cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 0.52s ease;
+    opacity 0.52s ease,
+    filter 0.6s ease;
   transition-delay: calc(var(--wi, 0) * 55ms);
   will-change: transform, opacity;
 }
@@ -29,6 +31,7 @@
 .kinetic-heading.is-revealed .kword {
   transform: translateY(0);
   opacity: 1;
+  filter: blur(0);
 }
 
 /* Component Scroll Pop-Up Choreography */
@@ -260,4 +263,499 @@ html.has-custom-cursor textarea {
 
 .cursor-trail-spark.is-visible {
   opacity: var(--spark-o, 0.35);
+}
+
+/* ---- CURSIFY SPOTLIGHT CANVAS ---- */
+.spotlight-cursor-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---- REACT BITS MOTION PRIMITIVES ---- */
+.rb-magnet {
+  display: inline-flex;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.rb-spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.rb-spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    340px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    var(--accent-primary-soft),
+    transparent 68%
+  );
+  transition: opacity 0.28s ease;
+  z-index: 0;
+}
+
+.rb-spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.rb-spotlight-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Architectural Velocity Ticker & Metrics Strip */
+.rb-ticker-band {
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-secondary);
+  overflow: hidden;
+  padding-block: 0.9rem;
+}
+
+.rb-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: rbTickerScroll 30s linear infinite;
+}
+
+.rb-ticker-band:hover .rb-ticker-track {
+  animation-play-state: paused;
+}
+
+.rb-ticker-group {
+  display: flex;
+  align-items: center;
+  gap: 2.2rem;
+  padding-right: 2.2rem;
+}
+
+.rb-ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.rb-ticker-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+}
+
+@keyframes rbTickerScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.metrics-ribbon {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+@media (min-width: 640px) {
+  .metrics-ribbon {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.metric-cell strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+.metric-cell span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rb-ticker-track {
+    animation: none !important;
+  }
+
+  .kword {
+    filter: none !important;
+  }
+}
+
+/* ---- 21st.dev INSPIRED CORNER-GLOW CARDS & SHIMMER POLISH ---- */
+.service-card-featured,
+.cert-item-card,
+.package-tier-card.is-popular {
+  background-image: radial-gradient(
+    260px circle at 92% 8%,
+    var(--glow-c),
+    transparent 65%
+  );
+  border-color: var(--border-strong);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), var(--shadow-card);
+}
+
+html[data-theme='light'] .service-card-featured,
+html[data-theme='light'] .cert-item-card,
+html[data-theme='light'] .package-tier-card.is-popular {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), var(--shadow-card);
+}
+
+.cursor-choice-btn {
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+/* ---- 21st.dev PROJECT SECTION ANIMATIONS ---- */
+/* 1. Sliding Pill Filter Tabs */
+.project-filters-sliding {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+}
+
+.filter-active-pill {
+  position: absolute;
+  top: 5px;
+  left: 0;
+  height: calc(100% - 10px);
+  border-radius: var(--radius-pill);
+  background: var(--accent-primary);
+  transition:
+    transform 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+    width 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.project-filters-sliding .filter-pill {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  border-color: transparent;
+}
+
+.project-filters-sliding .filter-pill.is-active {
+  background: transparent;
+  border-color: transparent;
+  color: var(--accent-primary-ink);
+}
+
+/* On narrow wrapped screens fall back cleanly to pill fill */
+@media (max-width: 540px) {
+  .project-filters-sliding {
+    border-radius: var(--radius-md);
+  }
+
+  .filter-active-pill {
+    display: none;
+  }
+
+  .project-filters-sliding .filter-pill.is-active {
+    background: var(--accent-primary);
+    color: var(--accent-primary-ink);
+  }
+}
+
+/* 2. Corner-Glow + 3D Perspective Tilt + Glare + Screenshot Pan */
+.project-tilt-card {
+  background-image: radial-gradient(
+    280px circle at 94% 6%,
+    var(--glow-b),
+    transparent 62%
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), var(--shadow-card);
+  animation: projectCascadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--enter-i, 0) * 55ms);
+}
+
+html[data-theme='light'] .project-tilt-card {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), var(--shadow-card);
+}
+
+@keyframes projectCascadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.project-tilt-card .mockup-stage {
+  perspective: 1000px;
+}
+
+.project-tilt-card .mockup-frame {
+  position: relative;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), max-width 0.35s var(--ease-out-expo);
+  transform-style: preserve-3d;
+}
+
+.mockup-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  background: radial-gradient(
+    280px circle at var(--glare-x, 50%) var(--glare-y, 35%),
+    rgba(255, 255, 255, 0.18),
+    transparent 65%
+  );
+  transition: opacity 0.25s ease;
+}
+
+.project-tilt-card:hover .mockup-glare {
+  opacity: 1;
+}
+
+.project-tilt-card:hover .mockup-viewport img {
+  transform: scale(1.045);
+  object-position: center 35%;
+}
+
+/* 3. Animated Border Beam on Lead Project */
+.border-beam-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  z-index: 3;
+  background: conic-gradient(
+    from var(--beam-angle, 0deg),
+    transparent 0deg,
+    transparent 280deg,
+    var(--accent-primary) 325deg,
+    var(--accent-secondary) 350deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: borderBeamSpin 5.5s linear infinite;
+}
+
+@property --beam-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes borderBeamSpin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+/* 4. Smooth Case Study Modal Entrance */
+.case-modal-backdrop {
+  animation: modalBackdropIn 0.22s ease both;
+}
+
+.case-modal-panel {
+  animation: modalPanelIn 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes modalBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .border-beam-ring {
+    animation: none !important;
+  }
+
+  .project-tilt-card {
+    animation: none !important;
+  }
+
+  .project-tilt-card .mockup-frame {
+    transform: none !important;
+  }
+}
+
+/* ---- 5. REACT BITS / 21st.dev PARALLAX CAROUSEL ---- */
+.projects-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.parallax-carousel-viewport {
+  overflow-x: auto;
+  overflow-y: visible;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-block: 0.65rem 1.25rem;
+  cursor: grab;
+  user-select: none;
+}
+
+.parallax-carousel-viewport:active {
+  cursor: grabbing;
+}
+
+.parallax-carousel-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.parallax-carousel-track {
+  display: flex;
+  gap: clamp(1rem, 2.2vw, 1.75rem);
+  padding-inline: 2px;
+}
+
+.parallax-carousel-card {
+  flex: 0 0 min(88vw, 480px);
+  scroll-snap-align: center;
+  transform: scale(var(--card-scale, 1));
+  opacity: var(--card-dim, 1);
+  transition:
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.28s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+@media (min-width: 900px) {
+  .parallax-carousel-card {
+    flex: 0 0 clamp(420px, 44vw, 540px);
+  }
+}
+
+.parallax-carousel-card .mockup-viewport img {
+  transform: translate3d(var(--parallax-x, 0px), 0, 0) scale(1.1);
+  transition: transform 0.14s linear, object-position 0.45s ease;
+  will-change: transform;
+}
+
+.parallax-carousel-card:hover .mockup-viewport img {
+  transform: translate3d(var(--parallax-x, 0px), 0, 0) scale(1.14);
+}
+
+.carousel-controls-footer {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.carousel-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.carousel-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--border-strong);
+  cursor: pointer;
+  transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
+}
+
+.carousel-dot.is-active {
+  width: 28px;
+  background: var(--accent-primary);
+}
+
+.carousel-nav-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.carousel-counter {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-right: 0.35rem;
+}
+
+.carousel-arrow-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.carousel-arrow-btn:hover:not(:disabled) {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary-soft);
+  transform: translateY(-2px);
+}
+
+.carousel-arrow-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parallax-carousel-card,
+  .parallax-carousel-card .mockup-viewport img {
+    transform: none !important;
+    opacity: 1 !important;
+  }
 }

@@ -91,6 +91,7 @@ export function PortfolioDataProvider({ children }) {
   const [documents, setDocuments] = useState(DEFAULT_DOCUMENTS);
   const [pricing, setPricing] = useState(DEFAULT_PRICING);
   const [accentPreset, setAccentPresetState] = useState('coral');
+  const [cursorMode, setCursorMode] = useState('spotlight');
   const [token, setToken] = useState(() => {
     try {
       return localStorage.getItem(TOKEN_KEY) || '';
@@ -126,6 +127,9 @@ export function PortfolioDataProvider({ children }) {
       setDbConnected(true);
       if (data.themeSettings?.accentPreset) {
         applyAccent(data.themeSettings.accentPreset);
+      }
+      if (['classic', 'spotlight', 'tubes'].includes(data.themeSettings?.cursorMode)) {
+        setCursorMode(data.themeSettings.cursorMode);
       }
       if (Array.isArray(data.projects) && data.projects.length > 0) {
         setProjects(data.projects.map(normalizeProject));
@@ -234,6 +238,7 @@ export function PortfolioDataProvider({ children }) {
       themeSettings: overrides.themeSettings || {
         defaultTheme: document.documentElement.getAttribute('data-theme') || 'dark',
         accentPreset,
+        cursorMode,
       },
       projects: (overrides.projects || projects).map((p) => ({
         ...p,
@@ -245,23 +250,25 @@ export function PortfolioDataProvider({ children }) {
       documents: overrides.documents || documents,
       pricing: overrides.pricing || pricing,
     }),
-    [accentPreset, documents, education, pricing, projectCategories, projects]
+    [accentPreset, cursorMode, documents, education, pricing, projectCategories, projects]
   );
 
   const updateThemeConfig = useCallback(
-    async ({ defaultTheme, accent }) => {
+    async ({ defaultTheme, accent, cursor }) => {
       if (defaultTheme) setTheme(defaultTheme);
       if (accent) applyAccent(accent);
+      if (cursor) setCursorMode(cursor);
       await syncToMongo(
         buildFullPayload({
           themeSettings: {
             defaultTheme: defaultTheme || document.documentElement.getAttribute('data-theme') || 'dark',
             accentPreset: accent || accentPreset,
+            cursorMode: cursor || cursorMode,
           },
         })
       );
     },
-    [accentPreset, applyAccent, buildFullPayload, setTheme, syncToMongo]
+    [accentPreset, applyAccent, buildFullPayload, cursorMode, setTheme, syncToMongo]
   );
 
   const addProject = useCallback(
@@ -398,6 +405,7 @@ export function PortfolioDataProvider({ children }) {
       pricing,
       primaryResume,
       accentPreset,
+      cursorMode,
       token,
       adminUser,
       isAuthenticated: Boolean(token),
@@ -426,6 +434,7 @@ export function PortfolioDataProvider({ children }) {
       pricing,
       primaryResume,
       accentPreset,
+      cursorMode,
       token,
       adminUser,
       dbConnected,

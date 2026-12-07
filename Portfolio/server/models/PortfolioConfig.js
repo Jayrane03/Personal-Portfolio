@@ -47,6 +47,11 @@ const portfolioConfigSchema = new mongoose.Schema(
         enum: ['coral', 'cobalt', 'emerald', 'amber'],
         default: 'coral',
       },
+      cursorMode: {
+        type: String,
+        enum: ['classic', 'spotlight', 'tubes'],
+        default: 'spotlight',
+      },
     },
     documents: [documentSchema],
     projects: [projectSchema],

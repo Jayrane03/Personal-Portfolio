@@ -1,5 +1,6 @@
 import { SERVICES } from '../data/portfolioData';
 import KineticText from '../components/KineticText';
+import { DecryptedText, Magnet, SpotlightCard } from '../components/ReactBitsMotion';
 import { IconArrowRight, IconCheck } from '../components/Icons';
 
 export default function ServicesSection({ onSelectService }) {
@@ -8,24 +9,28 @@ export default function ServicesSection({ onSelectService }) {
       <div className="container">
         <div className="section-header-row">
           <div>
-            <span className="section-eyebrow">02 // Commercial Solutions</span>
+            <span className="section-eyebrow">
+              <DecryptedText text="02 // Commercial Solutions" />
+            </span>
             <KineticText as="h2" className="section-heading" text="Services Built for Business Outcomes" />
             <p className="section-lead">
               Whether you need a high-converting website to launch a brand or a custom MERN web
               application to run internal operations, every build is engineered for speed and ROI.
             </p>
           </div>
-          <a href="#builder" className="btn-primary">
-            Estimate Your Project
-            <IconArrowRight size={16} />
-          </a>
+          <Magnet>
+            <a href="#builder" className="btn-primary">
+              Estimate Your Project
+              <IconArrowRight size={16} />
+            </a>
+          </Magnet>
         </div>
 
         <div className="services-bento-grid">
           {SERVICES.map((service, index) => {
             const isFeature = index === 0 || index === 2 || index === 5;
             return (
-              <article
+              <SpotlightCard
                 key={service.id}
                 data-pop=""
                 style={{ '--pop-i': index % 3 }}
@@ -58,7 +63,7 @@ export default function ServicesSection({ onSelectService }) {
                     <IconArrowRight size={15} />
                   </button>
                 </div>
-              </article>
+              </SpotlightCard>
             );
           })}
         </div>

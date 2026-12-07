@@ -3,6 +3,7 @@ import { PERSONAL_INFO } from '../data/portfolioData';
 import { usePortfolioData } from '../context/usePortfolioData';
 import HeroVisual from '../components/HeroVisual';
 import KineticText from '../components/KineticText';
+import { CountUp, Magnet } from '../components/ReactBitsMotion';
 import {
   IconArrowRight,
   IconDownload,
@@ -76,13 +77,17 @@ export default function HeroSection() {
           </p>
 
           <div className="hero-cta-group">
-            <a href="#projects" className="btn-primary">
-              View My Work
-              <IconArrowRight size={17} />
-            </a>
-            <a href="#builder" className="btn-secondary">
-              Start a Project
-            </a>
+            <Magnet>
+              <a href="#projects" className="btn-primary">
+                View My Work
+                <IconArrowRight size={17} />
+              </a>
+            </Magnet>
+            <Magnet strength={0.18}>
+              <a href="#builder" className="btn-secondary">
+                Start a Project
+              </a>
+            </Magnet>
             <a
               href={primaryResume?.url || PERSONAL_INFO.resumeUrl}
               download={primaryResume?.fileName || 'Jay_Rane_Resume.pdf'}
@@ -91,6 +96,25 @@ export default function HeroSection() {
               <IconDownload size={16} />
               Resume
             </a>
+          </div>
+
+          <div className="metrics-ribbon" aria-label="Engineering Highlights">
+            <div className="metric-cell">
+              <strong><CountUp to={7} suffix="+" /></strong>
+              <span>Live Projects</span>
+            </div>
+            <div className="metric-cell">
+              <strong><CountUp to={5} /></strong>
+              <span>System Layers</span>
+            </div>
+            <div className="metric-cell">
+              <strong><CountUp to={3} /></strong>
+              <span>Verified Certs</span>
+            </div>
+            <div className="metric-cell">
+              <strong><CountUp to={100} suffix="%" /></strong>
+              <span>Custom Code</span>
+            </div>
           </div>
 
           <div className="hero-meta-strip">

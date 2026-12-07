@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ARCHITECTURE_LAYERS } from '../data/portfolioData';
 import KineticText from '../components/KineticText';
+import { DecryptedText } from '../components/ReactBitsMotion';
 import { IconCheck, IconLayers } from '../components/Icons';
 
 export default function ArchitectureSection() {
@@ -26,7 +27,9 @@ export default function ArchitectureSection() {
       <div className="container">
         <div className="section-header-row">
           <div>
-            <span className="section-eyebrow">01 // System Design</span>
+            <span className="section-eyebrow">
+              <DecryptedText text="01 // System Design" />
+            </span>
             <KineticText as="h2" className="section-heading" text="Interactive Digital Architecture" />
             <p className="section-lead">
               Great products aren&apos;t just screens—they are coordinated systems. Explore how I

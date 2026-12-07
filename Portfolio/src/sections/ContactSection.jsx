@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { usePortfolioData } from '../context/usePortfolioData';
 import KineticText from '../components/KineticText';
+import { DecryptedText } from '../components/ReactBitsMotion';
 import RobotAssistantCard from '../components/RobotAssistantCard';
 import {
   IconArrowRight,
@@ -146,7 +147,9 @@ export default function ContactSection({ prefillData }) {
   return (
     <section id="contact" className="section-block contact-section">
       <div className="container">
-        <span className="section-eyebrow">06 // Start a Conversation</span>
+        <span className="section-eyebrow">
+          <DecryptedText text="06 // Start a Conversation" />
+        </span>
         <KineticText as="h2" className="section-heading" text="Let's Build Something Dependable" />
         <p className="section-lead">
           Share your project goals, timeline, or role opportunity. Direct replies from Mumbai within

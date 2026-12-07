@@ -2,6 +2,7 @@ import { useMemo, useState, useEffect } from 'react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { usePortfolioData } from '../context/usePortfolioData';
 import KineticText from '../components/KineticText';
+import { DecryptedText, SpotlightCard } from '../components/ReactBitsMotion';
 import { IconArrowRight, IconCheck, IconMail, IconMessageCircle } from '../components/Icons';
 
 function formatCurrency(inrAmount, currency, usdRate) {
@@ -100,7 +101,9 @@ export default function ProjectConfigurator({ preselectedTypeId, onSendToContact
       <div className="container">
         <div className="section-header-row">
           <div>
-            <span className="section-eyebrow">04 // Basic &amp; Medium Pricing</span>
+            <span className="section-eyebrow">
+              <DecryptedText text="04 // Basic & Medium Pricing" />
+            </span>
             <KineticText as="h2" className="section-heading" text="Build Your Project Scope" />
             <p className="section-lead">
               Configure your website or full-stack application requirements to preview the system
@@ -133,7 +136,7 @@ export default function ProjectConfigurator({ preselectedTypeId, onSendToContact
           {SERVICE_PACKAGES.map((pkg, idx) => {
             const isActive = activePackageId === pkg.id;
             return (
-              <article
+              <SpotlightCard
                 key={pkg.id}
                 data-pop=""
                 style={{ '--pop-i': idx }}
@@ -165,7 +168,7 @@ export default function ProjectConfigurator({ preselectedTypeId, onSendToContact
                 >
                   {isActive ? 'Loaded in Customizer' : 'Customize This Tier'}
                 </button>
-              </article>
+              </SpotlightCard>
             );
           })}
         </div>

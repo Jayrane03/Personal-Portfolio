@@ -4,7 +4,8 @@ import { PortfolioDataProvider } from './context/PortfolioDataContext';
 import { usePortfolioData } from './context/usePortfolioData';
 import Navbar from './components/Navbar';
 import HeroSection from './sections/HeroSection';
-import InteractiveCursor from './components/InteractiveCursor';
+import CursorManager from './components/CursorManager';
+import { TechVelocityTicker } from './components/ReactBitsMotion';
 
 // Lazy-load non-critical below-the-fold sections and admin routes
 const ArchitectureSection = lazy(() => import('./sections/ArchitectureSection'));
@@ -215,6 +216,7 @@ function PortfolioApp() {
 
       <main id="main-content">
         <HeroSection />
+        <TechVelocityTicker />
 
         <Suspense fallback={<SectionFallback />}>
           <ArchitectureSection />
@@ -255,7 +257,7 @@ export default function App() {
   return (
     <ThemeProvider>
       <PortfolioDataProvider>
-        <InteractiveCursor />
+        <CursorManager />
         <PortfolioApp />
       </PortfolioDataProvider>
     </ThemeProvider>

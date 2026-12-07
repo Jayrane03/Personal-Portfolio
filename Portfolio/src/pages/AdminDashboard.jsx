@@ -10,6 +10,24 @@ const ACCENT_PRESETS = [
   { id: 'amber', label: 'Amber Gold', color: '#d97706' },
 ];
 
+const CURSOR_OPTIONS = [
+  {
+    id: 'classic',
+    label: '1 · Classic Arrow + Spark Trail',
+    desc: 'Precision vector pointer with magnetic halo ring & trailing sparks',
+  },
+  {
+    id: 'spotlight',
+    label: '2 · Cursify Spotlight Beam',
+    desc: 'Soft radial spotlight beam illuminating content under your pointer',
+  },
+  {
+    id: 'tubes',
+    label: '3 · 21st.dev Tubes Lines',
+    desc: 'Luminous multi-strand neon tube ribbons (click anywhere to shift colors)',
+  },
+];
+
 export default function AdminDashboard({ onNavigate }) {
   const {
     adminUser,
@@ -21,6 +39,7 @@ export default function AdminDashboard({ onNavigate }) {
     documents,
     pricing,
     accentPreset,
+    cursorMode,
     logout,
     updateThemeConfig,
     addProject,
@@ -275,6 +294,30 @@ export default function AdminDashboard({ onNavigate }) {
                       <span className="accent-swatch" style={{ background: preset.color }} />
                       <span>{preset.label}</span>
                       {accentPreset === preset.id && <IconCheck size={15} />}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="admin-subblock">
+                <h3>Desktop Cursor Effect</h3>
+                <div className="accent-preset-grid">
+                  {CURSOR_OPTIONS.map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      className={`accent-choice-btn cursor-choice-btn ${
+                        cursorMode === opt.id ? 'is-selected' : ''
+                      }`}
+                      onClick={() => updateThemeConfig({ cursor: opt.id })}
+                    >
+                      <div style={{ textAlign: 'left' }}>
+                        <strong style={{ display: 'block', fontSize: '0.88rem' }}>{opt.label}</strong>
+                        <small style={{ color: 'var(--text-muted)', fontWeight: 400 }}>
+                          {opt.desc}
+                        </small>
+                      </div>
+                      {cursorMode === opt.id && <IconCheck size={15} />}
                     </button>
                   ))}
                 </div>
